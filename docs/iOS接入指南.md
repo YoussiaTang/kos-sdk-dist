@@ -1,6 +1,6 @@
 # KOS SDK iOS 接入文档（XCFramework / CocoaPods）
 
-> 版本：`1.0.6`
+> 版本：`1.0.7`
 > 适用：iOS 15+，Objective-C 或 Swift 宿主
 > 集成方式：下载 XCFramework、远程 podspec 或本地 CocoaPods，不依赖 Maven。
 
@@ -19,7 +19,7 @@
 
 ### 2.1 手动集成
 
-从 [GitHub Release v1.0.6](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.6) 下载 [KOSSDK-1.0.6.xcframework.zip](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.6/KOSSDK-1.0.6.xcframework.zip) 并解压。离线交付包也提供 `ios/KOSSDK.xcframework` 与同名 zip；两者是同一产物，只导入一份。
+从 [GitHub Release v1.0.7](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.7) 下载 [KOSSDK-1.0.7.xcframework.zip](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.7/KOSSDK-1.0.7.xcframework.zip) 并解压。离线交付包也提供 `ios/KOSSDK.xcframework` 与同名 zip；两者是同一产物，只导入一份。
 
 将 XCFramework 加入 App target 的 Frameworks, Libraries, and Embedded Content，选择 **Embed & Sign**。链接 UIKit、WebKit、ImageIO、Photos、AVFoundation、CoreMedia。
 
@@ -31,13 +31,13 @@
 platform :ios, '15.0'
 target 'YourApp' do
   use_frameworks!
-  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.0.6/ios/KOSSDK.podspec'
+  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.0.7/ios/KOSSDK.podspec'
 end
 ```
 
 执行 `pod install`，CocoaPods 会从 GitHub Release 下载 XCFramework，并校验 podspec 中固定的 SHA-256。构建机器需能访问 GitHub、raw.githubusercontent.com 和 GitHub Release 下载域名。网络受限时使用下方本地方式。
 
-本版本未发布至 CocoaPods 公共 Specs，不能仅写 `pod 'KOSSDK', '1.0.6'`；不需要配置旧版私有 Specs 源。
+本版本未发布至 CocoaPods 公共 Specs，不能仅写 `pod 'KOSSDK', '1.0.7'`；不需要配置旧版私有 Specs 源。
 
 ### 2.3 本地 CocoaPods
 
@@ -157,7 +157,7 @@ if let page = KOSSDK.viewController(page: "home", params: ["tab": "home"]) {
 }
 ```
 
-`hostUserId/originalAppToken/hostUserName` 为宿主实际用户信息。page 固定为 `home`；tab 支持 `home/create/mall/data/profile`。SDK 自带原生顶部导航和底部 Tab。宿主也可 push，但须管理自己的导航栏显隐，避免重复；SDK 不自行获取 keyWindow，不替宿主管理整个导航栈。
+`hostUserId/originalAppToken/hostUserName` 为宿主实际用户信息。page 支持 `home` 或 `bill`；tab 支持 `home/create/mall/data/profile`。SDK 自带原生顶部导航和底部 Tab。宿主也可 push，但须管理自己的导航栏显隐，避免重复；SDK 不自行获取 keyWindow，不替宿主管理整个导航栈。
 
 H5 由部署方单独部署，站点根路径 `/api` 通过服务器转发后端，不包含在 XCFramework 中。
 
@@ -226,3 +226,7 @@ self.kosAdapter.user = nil;
 **出现双层导航**：宿主隐藏重复 UINavigationBar，SDK 自带导航无需再次添加。
 
 **用户为空或分享超时**：检查代理在规定时间内返回真实结果，未登录回 nil，不返回假成功。
+
+## 直接打开积分明细
+
+1.0.7新增page="bill"直达入口，详见 [客户端调用示例](积分明细直达.md)。

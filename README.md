@@ -2,14 +2,14 @@
 
 提供 iOS 和 HarmonyOS NEXT SDK 的版本下载与接入文档。本仓库不包含业务源码、H5 部署包或宿主 App。
 
-## 1.0.6 下载
+## 1.0.7 下载
 
-[Release v1.0.6](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.6)
+[Release v1.0.7](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.7)
 
 | 平台 | 下载 | 接入说明 |
 | --- | --- | --- |
-| iOS 15+ | [KOSSDK-1.0.6.xcframework.zip](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.6/KOSSDK-1.0.6.xcframework.zip) | [iOS 接入指南](docs/iOS接入指南.md) |
-| HarmonyOS NEXT | [kos_sdk-1.0.6.har](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.6/kos_sdk-1.0.6.har) | [鸿蒙接入指南](docs/HarmonyOS-NEXT接入指南.md) |
+| iOS 15+ | [KOSSDK-1.0.7.xcframework.zip](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.7/KOSSDK-1.0.7.xcframework.zip) | [iOS 接入指南](docs/iOS接入指南.md) |
+| HarmonyOS NEXT | [kos_sdk-1.0.7.har](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.7/kos_sdk-1.0.7.har) | [鸿蒙接入指南](docs/HarmonyOS-NEXT接入指南.md) |
 
 ## iOS CocoaPods
 
@@ -17,7 +17,7 @@
 platform :ios, '15.0'
 target 'YourApp' do
   use_frameworks!
-  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.0.6/ios/KOSSDK.podspec'
+  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.0.7/ios/KOSSDK.podspec'
 end
 ```
 
@@ -28,14 +28,14 @@ end
 下载 HAR 放入宿主工程根目录 `libs/`，在 `entry/oh-package.json5` 中声明：
 
 ```json
-{ "dependencies": { "kos_sdk": "file:../libs/kos_sdk-1.0.6.har" } }
+{ "dependencies": { "kos_sdk": "file:../libs/kos_sdk-1.0.7.har" } }
 ```
 
 在 DevEco Studio 同步依赖或执行 `ohpm install`。本包没有发布到 OHPM 远程仓库，不适用于旧鸿蒙 Android 兼容模式。
 
 ## 本次更新
 
-详见 [1.0.6 更新说明](docs/1.0.6更新说明.md)。历史版本见仓库 Releases。
+详见 [1.0.7 更新说明](docs/1.0.7更新说明.md)。历史版本见仓库 Releases。
 
 ## 接入条件
 
@@ -44,4 +44,8 @@ end
 - 宿主提供真实用户和原始 token，由 H5 通过 `/api/member/auth/login` 换取成员会话。
 - 微信分享由宿主对接；不要将登录凭证或签名私钥提交至本仓库。
 
-Android SDK 已单独发布到私有 Maven：`com.kos.sdk:kos-sdk:1.0.6`，不在本仓库分发。
+Android SDK 已单独发布到私有 Maven：`com.kos.sdk:kos-sdk:1.0.7`，不在本仓库分发。
+
+## 直接打开积分明细
+
+客户端传page="bill"，详见 [调用示例](docs/积分明细直达.md)。
