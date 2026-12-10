@@ -1,7 +1,7 @@
 # KOS SDK iOS 接入文档（XCFramework / CocoaPods）
 
-> 版本：`1.0.5`  
-> 适用：iOS 15+，Objective-C 或 Swift 宿主  
+> 版本：`1.0.6`
+> 适用：iOS 15+，Objective-C 或 Swift 宿主
 > 集成方式：下载 XCFramework、远程 podspec 或本地 CocoaPods，不依赖 Maven。
 
 ## 1. 环境要求
@@ -19,7 +19,7 @@
 
 ### 2.1 手动集成
 
-从 [GitHub Release v1.0.5](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.5) 下载 [KOSSDK-1.0.5.xcframework.zip](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.5/KOSSDK-1.0.5.xcframework.zip) 并解压。离线交付包也提供 `ios/KOSSDK.xcframework` 与同名 zip；两者是同一产物，只导入一份。
+从 [GitHub Release v1.0.6](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.6) 下载 [KOSSDK-1.0.6.xcframework.zip](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.6/KOSSDK-1.0.6.xcframework.zip) 并解压。离线交付包也提供 `ios/KOSSDK.xcframework` 与同名 zip；两者是同一产物，只导入一份。
 
 将 XCFramework 加入 App target 的 Frameworks, Libraries, and Embedded Content，选择 **Embed & Sign**。链接 UIKit、WebKit、ImageIO、Photos、AVFoundation、CoreMedia。
 
@@ -31,13 +31,13 @@
 platform :ios, '15.0'
 target 'YourApp' do
   use_frameworks!
-  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.0.5/ios/KOSSDK.podspec'
+  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.0.6/ios/KOSSDK.podspec'
 end
 ```
 
 执行 `pod install`，CocoaPods 会从 GitHub Release 下载 XCFramework，并校验 podspec 中固定的 SHA-256。构建机器需能访问 GitHub、raw.githubusercontent.com 和 GitHub Release 下载域名。网络受限时使用下方本地方式。
 
-本版本未发布至 CocoaPods 公共 Specs，不能仅写 `pod 'KOSSDK', '1.0.5'`；不需要配置旧版私有 Specs 源。
+本版本未发布至 CocoaPods 公共 Specs，不能仅写 `pod 'KOSSDK', '1.0.6'`；不需要配置旧版私有 Specs 源。
 
 ### 2.3 本地 CocoaPods
 
