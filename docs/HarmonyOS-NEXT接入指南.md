@@ -1,6 +1,6 @@
 # KOS SDK 鸿蒙 NEXT 接入文档（HAR）
 
-> 版本：`1.0.7`
+> 版本：`1.0.8`
 > 适用：HarmonyOS NEXT 原生 Stage / ArkTS 宿主
 > 集成方式：从 GitHub Release 下载 HAR，以本地依赖接入，不依赖 Maven。
 
@@ -11,20 +11,20 @@
 | 应用模型 | Stage、ArkTS/ArkUI |
 | 兼容基线 | 工程配置 API 12+，最低版本行为需设备验证 |
 | 本包构建工具 | DevEco Studio 26.0.0.865、HarmonyOS SDK API 26 |
-| SDK 文件 | `kos_sdk-1.0.7.har` |
+| SDK 文件 | `kos_sdk-1.0.8.har` |
 
 本包面向 HarmonyOS NEXT 原生应用，不是 Android AAR，不用于旧鸿蒙的 Android 兼容模式；没有 Flutter 引擎依赖。
 
 ## 2. 添加 HAR 依赖
 
-从 [GitHub Release v1.0.7](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.7) 下载 [kos_sdk-1.0.7.har](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.7/kos_sdk-1.0.7.har)。也可使用离线交付包中的 `harmony/kos_sdk-1.0.7.har`。
+从 [GitHub Release v1.0.8](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.0.8) 下载 [kos_sdk-1.0.8.har](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.0.8/kos_sdk-1.0.8.har)。也可使用离线交付包中的 `harmony/kos_sdk-1.0.8.har`。
 
 将 HAR 复制至宿主工程根目录 `libs/`，在 `entry/oh-package.json5` 的 dependencies 中加入：
 
 ```json
 {
   "dependencies": {
-    "kos_sdk": "file:../libs/kos_sdk-1.0.7.har"
+    "kos_sdk": "file:../libs/kos_sdk-1.0.8.har"
   }
 }
 ```
@@ -235,4 +235,9 @@ AppStorage.setOrCreate<boolean>('kosHostForeground', false);
 
 ## 直接打开积分明细
 
-1.0.7新增page="bill"直达入口，详见 [客户端调用示例](积分明细直达.md)。
+1.0.8新增page="bill"直达入口，详见 [客户端调用示例](积分明细直达.md)。
+
+
+## 1.0.8 分享封面更新
+
+网页分享需读取thumbFilePath作为微信卡片缩略图，并映射desc、title和webpageUrl。请参阅[新版分享接入说明](分享封面与任务直达.md)，并配套最新H5。
