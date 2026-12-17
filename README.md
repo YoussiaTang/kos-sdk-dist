@@ -44,7 +44,7 @@ end
 - 宿主提供真实用户和原始 token，由 H5 通过 `/api/member/auth/login` 换取成员会话。
 - 微信分享由宿主对接；不要将登录凭证或签名私钥提交至本仓库。
 
-Android SDK 已单独发布到私有 Maven：`com.kos.sdk:kos-sdk:1.1.1`，不在本仓库分发。
+Android SDK 由私有 Maven 单独分发，`com.kos.sdk:kos-sdk:1.1.1` 待发布。
 
 ## 直接打开积分明细
 
