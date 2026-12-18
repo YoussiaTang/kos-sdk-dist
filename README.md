@@ -2,9 +2,9 @@
 
 提供 iOS 和 HarmonyOS NEXT SDK 的版本下载与接入文档。本仓库不包含业务源码、H5 部署包或宿主 App。
 
-## 鸿蒙 1.1.2 下载
+## 鸿蒙 1.1.3 下载
 
-[Release v1.1.2](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.1.2) · [更新说明](docs/1.1.2更新说明.md)
+[Release v1.1.3](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.1.3) · [更新说明](docs/1.1.3更新说明.md)
 
 ## 1.1.1 下载
 
@@ -32,7 +32,7 @@ end
 下载 HAR 放入宿主工程根目录 `libs/`，在 `entry/oh-package.json5` 中声明：
 
 ```json
-{ "dependencies": { "kos_sdk": "file:../libs/kos_sdk-1.1.2.har" } }
+{ "dependencies": { "kos_sdk": "file:../libs/kos_sdk-1.1.3.har" } }
 ```
 
 在 DevEco Studio 同步依赖或执行 `ohpm install`。本包没有发布到 OHPM 远程仓库，不适用于旧鸿蒙 Android 兼容模式。
