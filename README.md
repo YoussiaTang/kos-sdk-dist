@@ -2,6 +2,15 @@
 
 提供 iOS 和 HarmonyOS NEXT SDK 的版本下载与接入文档。本仓库不包含业务源码、H5 部署包或宿主 App。
 
+## 1.1.5 下载
+
+[Release v1.1.5](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.1.5) · [更新说明](docs/1.1.5更新说明.md)
+
+| 平台 | 下载 | 接入说明 |
+| --- | --- | --- |
+| iOS 15+ | [KOSSDK-1.1.5.xcframework.zip](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.1.5/KOSSDK-1.1.5.xcframework.zip) | [iOS 接入指南](docs/iOS接入指南.md) |
+| HarmonyOS NEXT | [kos_sdk-1.1.5.har](https://github.com/YoussiaTang/kos-sdk-dist/releases/download/v1.1.5/kos_sdk-1.1.5.har) | [鸿蒙接入指南](docs/HarmonyOS-NEXT接入指南.md) |
+
 ## 1.1.4 下载
 
 [Release v1.1.4](https://github.com/YoussiaTang/kos-sdk-dist/releases/tag/v1.1.4) · [更新说明](docs/1.1.4更新说明.md)
@@ -30,7 +39,7 @@
 platform :ios, '15.0'
 target 'YourApp' do
   use_frameworks!
-  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.1.4/ios/KOSSDK.podspec'
+  pod 'KOSSDK', :podspec => 'https://raw.githubusercontent.com/YoussiaTang/kos-sdk-dist/v1.1.5/ios/KOSSDK.podspec'
 end
 ```
 
@@ -41,14 +50,14 @@ end
 下载 HAR 放入宿主工程根目录 `libs/`，在 `entry/oh-package.json5` 中声明：
 
 ```json
-{ "dependencies": { "kos_sdk": "file:../libs/kos_sdk-1.1.4.har" } }
+{ "dependencies": { "kos_sdk": "file:../libs/kos_sdk-1.1.5.har" } }
 ```
 
 在 DevEco Studio 同步依赖或执行 `ohpm install`。本包没有发布到 OHPM 远程仓库，不适用于旧鸿蒙 Android 兼容模式。
 
 ## 本次更新
 
-详见 [1.1.4 更新说明](docs/1.1.4更新说明.md)。历史版本见仓库 Releases。
+详见 [1.1.5 更新说明](docs/1.1.5更新说明.md)。历史版本见仓库 Releases。
 
 ## 接入条件
 
